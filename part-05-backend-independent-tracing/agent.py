@@ -8,12 +8,14 @@ import json
 import os
 
 from dotenv import load_dotenv
+
+# Load environment configuration before telemetry.py reads OTEL_* variables.
+load_dotenv()
+
 from openai import OpenAI
 from openinference.instrumentation import using_session
 
 from telemetry import shutdown_telemetry, tracer
-
-load_dotenv()
 
 MODEL = os.getenv("OPENAI_MODEL", "gpt-4.1-mini")
 SESSION_ID = os.getenv("SESSION_ID", "part-05-demo-session")
