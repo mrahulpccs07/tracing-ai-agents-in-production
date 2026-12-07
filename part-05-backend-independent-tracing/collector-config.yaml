@@ -1,0 +1,25 @@
+# The Collector receives OTLP from the application and exports it to the
+# configured backend. Change BACKEND_OTLP_ENDPOINT without changing agent.py.
+#
+# For the included Docker Compose setup, Phoenix is reachable as http://phoenix:6006.
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+      http:
+        endpoint: 0.0.0.0:4318
+
+processors:
+  batch:
+
+exporters:
+  otlphttp/backend:
+    endpoint: ${env:BACKEND_OTLP_ENDPOINT}
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [batch]
+      exporters: [otlphttp/backend]
